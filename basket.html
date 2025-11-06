@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tss.. Orgasm</title>
+    <link rel="icon" href="imeg/icon.svg">
+    <link rel="stylesheet" href="basket_style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <img class="wave_basket" src="imeg/wave_basket.svg">
+        <div class="header_basket">
+            <p class="title">Моя корзина</p>
+            <div class="cross-button">
+                <a href="index.html" class="button">
+                    <img class="cross" src="imeg/cross.svg">
+                </a>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="product-block">
+            <div class="product">
+                <img class="product-img" src="imeg/bag_basket.png">
+                <div class="product-name">
+                    <p class="product-title">Вибратор</p>
+                    <img class="product-logo" src="imeg/logo_white.svg">
+                </div>
+            </div>
+            <div class="counter-container">
+                <img class="btn minus" src="imeg/minus.svg">
+                <span class="quantity">1</span>
+                <img class="btn plus" src="imeg/plus.svg">
+                <span class="price">7 800 р.</span>
+            </div>
+            <img class="line-basket" src="imeg/line.svg">
+        </div>
+    </section>
+    <section class="forma">
+        <form class="order-form">
+            <label>ФИО</label>
+            <input type="text" name="name" placeholder="Ваше имя" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="example@mail.ru" required>
+
+            <label>Телефон</label>
+            <input type="tel" name="phone" placeholder="+7 (000) 000-00-00" required>
+
+            <label>Доставка</label>
+            <span>Город</span>
+            <input list="cities" name="city" placeholder="Москва" required>
+            <datalist id="cities">
+                <option value="Москва">
+                <option value="Санкт-Петербург">
+                <option value="Новосибирск">
+                <option value="Екатеринбург">
+                <option value="Казань">
+                <option value="Нижний Новгород">
+                <option value="Челябинск">
+                <option value="Самара">
+                <option value="Омск">
+                <option value="Ростов-на-Дону">
+                <option value="Уфа">
+                <option value="Красноярск">
+                <option value="Пермь">
+                <option value="Волгоград">
+                <option value="Воронеж">
+                <option value="Саратов">
+                <option value="Тюмень">
+                <option value="Тольятти">
+                <option value="Ижевск">
+                <option value="Барнаул">
+                <option value="Иркутск">
+                <option value="Хабаровск">
+                <option value="Ярославль">
+                <option value="Владивосток">
+                <option value="Махачкала">
+                <option value="Томск">
+                <option value="Кемерово">
+                <option value="Новокузнецк">
+                <option value="Астрахань">
+                <option value="Пенза">
+                <option value="Липецк">
+                <option value="Калининград">
+                <option value="Чебоксары">
+                <option value="Брянск">
+                <option value="Тула">
+                <option value="Курск">
+                <option value="Севастополь">
+                <option value="Симферополь">
+                <option value="Сочи">
+                <option value="Архангельск">
+                <option value="Белгород">
+                <option value="Рязань">
+                <option value="Владимир">
+                <option value="Оренбург">
+                <option value="Набережные Челны">
+                <option value="Ставрополь">
+                <option value="Ульяновск">
+                <option value="Киров">
+                <option value="Мурманск">
+                <option value="Якутск">
+                <option value="Грозный">
+                <option value="Тверь">
+                <option value="Калуга">
+                <option value="Благовещенск">
+                <option value="Петрозаводск">
+                <option value="Смоленск">
+                <option value="Магнитогорск">
+                <option value="Череповец">
+                <option value="Курган">
+            </datalist>
+
+            <p class="location">Россия, г. <span id="selectedCity">Москва</span></p>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="policyCheckbox1">
+                    <span class="checkmark"></span>
+                    <a href="privacypolicy.html" class="button">
+                        Я согласен с <span class="underlining">политикой конфиденциальности</span>
+                    </a>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="policyCheckbox2">
+                    <span class="checkmark"></span>
+                    <a href="public_offer.html" class="button">
+                        Я согласен с условиями <span class="underlining">публичной оферты</span>
+                    </a>
+                </label>
+
+
+            <p class="total">Итоговая сумма: <span id="total">7 800 р.</span></p>
+
+            <a href="delivery.html" class="submit-btn">Оформить</a>
+        </form>
+    </section>
+
+
+    <script src="js.js"></script>
+</body>
+</html>

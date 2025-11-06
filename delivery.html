@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tss.. Orgasm</title>
+  <link rel="icon" href="imeg/icon.svg">
+  <link rel="stylesheet" href="delivery.css">
+  <link href="service.php">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- СДЭК Виджет -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@cdek-it/widget@3.13.2/dist/cdek-widget.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@cdek-it/widget@3" charset="utf-8"></script>
+
+</head>
+<body>
+    <header class="header">
+        <img class="wave_delivery" src="imeg/delivery_wave.svg">
+        <div class="header_delivery">
+            <div class="header-delivery-img">
+                <img class="header-bag" src="imeg/bag_basket.png">
+                <img class="header-logo" src="imeg/logo_pink.svg">
+            </div>
+            <div class="cross-button">
+                <a href="index.html" class="button">
+                    <img class="cross" src="imeg/cross.svg">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="delivery-form">
+    <div class="delivery-block">
+      <div class="delivery-header">
+        <img src="imeg/truck-icon.svg" alt="Доставка" class="icon">
+        <h2>Способ доставки</h2>
+      </div>
+
+      <label class="radio-label">
+        <input type="radio" name="delivery" value="express" id="delivery-express" required>
+        <span class="custom-radio"></span>
+        Экспресс-доставка по Москве в течение дня
+      </label>
+
+      <label class="radio-label">
+        <input type="radio" name="delivery" value="cdek" id="delivery-cdek">
+        <span class="custom-radio"></span>
+        Доставка в пункт выдачи СДЭК
+      </label>
+
+      <!-- Блок для адреса (только для экспресс-доставки) -->
+      <div id="express-address-container" class="hidden">
+        <label for="address" class="address-label">Адрес</label>
+        <input type="text" id="address" placeholder="ул. Ленина, д. 1, кв. 1" class="address-input">
+      </div>
+
+      <!-- Блок для СДЭК -->
+      <div id="cdek-widget-container" class="hidden">
+        <button type="button" id="openCdekMapBtn" class="cdek-btn">Выбрать пункт выдачи на карте</button>
+        <div class="cdek-result">
+          <p>Выбран пункт: <span id="cdekAddressDisplay">не выбран</span></p>
+          <p class="cdek-details">Адрес: <span id="cdekFullAddress">-</span></p>
+          <p class="cdek-details">График работы: <span id="cdekWorkHours">-</span></p>
+          <p class="cdek-details">Телефон: <span id="cdekPhone">-</span></p>
+        </div>
+        <input type="hidden" name="cdek_point_code" id="cdekPointCode">
+        <input type="hidden" name="cdek_address" id="cdekAddressInput">
+        <input type="hidden" name="cdek_city" id="cdekCity">
+      </div>
+
+      <div class="payment-header">
+        <img src="imeg/wallet-icon.svg" alt="Оплата" class="icon">
+        <h2>Способ оплаты</h2>
+      </div>
+
+      <label class="radio-label">
+        <input type="radio" name="payment" value="card" required>
+        <span class="custom-radio"></span>
+        Онлайн-оплата банковской картой <br>(Visa / MasterCard / Мир / СБП)
+      </label>
+
+      <button class="submit-btn" disabled>Оформить</button>
+    </div>
+  </section>
+
+  <!-- Контейнер для виджета СДЭК -->
+  <div id="cdek-widget-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Выберите пункт выдачи СДЭК</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div id="cdek-map-container">
+        <div id="cdek-map" style="width:800px;height:600px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+  new window.CDEKWidget({
+                          from: {
+                            country_code: 'RU',
+                            city: 'Новосибирск',
+                            postal_code: 630009,
+                            code: 270,
+                            address: 'ул. Большевистская, д. 101',
+                          },
+                          root: 'cdek-map',
+                          apiKey: 'dafa86cd-f822-4fee-968b-495c125057fa',
+                          canChoose: true,
+                          servicePath: 'service.php',
+                          hideFilters: {
+                            have_cashless: false,
+                            have_cash: false,
+                            is_dressing_room: false,
+                            type: false,
+                          },
+                          hideDeliveryOptions: {
+                            office: false,
+                            door: false,
+                          },
+                          debug: false,
+                          goods: [
+                            {
+                              width: 10,
+                              height: 10,
+                              length: 10,
+                              weight: 10,
+                            },
+                          ],
+                          defaultLocation: [55.0415, 82.9346],
+                          lang: 'rus',
+                          currency: 'RUB',
+                          tariffs: {
+                            office: [234, 136, 138],
+                            door: [233, 137, 139],
+                          },
+                          onReady() {
+                            alert('Виджет загружен');
+                          },
+                          onCalculate() {
+                            alert('Расчет стоимости доставки произведен');
+                          },
+                          onChoose() {
+                            alert('Доставка выбрана');
+                          },
+                        });
+</script>
+  <script src="delivery.js"></script>
+</body>
+</html>
